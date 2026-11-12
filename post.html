@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1"/>
 <title id="postTitle">Loading... | LA Based Agent</title>
 <meta name="description" id="postDesc" content=""/>
+<link rel="canonical" id="postCanonical" href="https://labasedagent.com/blog.html"/>
+<meta property="og:url" id="postOgUrl" content="https://labasedagent.com/blog.html"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet"/>
@@ -113,6 +115,10 @@ async function loadPost() {
     return;
   }
 
+  const canonicalUrl = `https://labasedagent.com/blog/${slug}`;
+  document.getElementById('postCanonical').setAttribute('href', canonicalUrl);
+  document.getElementById('postOgUrl').setAttribute('content', canonicalUrl);
+
   try {
     // Fetch markdown file from _posts folder
    const res = await fetch(`/_posts/${slug}.md`);
@@ -165,7 +171,7 @@ async function loadPost() {
       "datePublished": data.date || '',
       "author": {"@id": "https://labasedagent.com/author.html#person"},
       "publisher": {"@id": "https://labasedagent.com/#agent"},
-      "url": window.location.href
+      "url": canonicalUrl
     };
     const s = document.createElement('script');
     s.type = 'application/ld+json';
