@@ -1,0 +1,37 @@
+{
+  "headline": "Keys open doors.",
+  "bio": "I'm Brian Grushkin, an LA-based real estate agent specializing in serving buyers and sellers in the Greater Los Angeles area, the San Gabriel Valley, Palm Springs and the High Desert.\n\nI'm a UCLA graduate with years of experience working in financial consulting and music publishing. I've been a licensed real estate professional since January 2022 (DRE #02169261).\n\nI reside in Highland Park. I work with eXp Realty of Greater Los Angeles, Inc. (DRE <a href=\"https://pplinfo.dre.ca.gov/License/SearchByLicenseNumber?licenseNumber=02188471\" target=\"_blank\" rel=\"noopener\">#02188471</a>) and am a member of The Borges Real Estate Team of Pasadena.",
+  "approach": [
+    {
+      "title": "Authentic and attentive",
+      "text": "I'm quick to respond and will never push you in a direction to do something that does not make sense. I'm transparent and do not shy away from the difficult conversations."
+    },
+    {
+      "title": "An unconventional edge",
+      "text": "Years in financial consulting and music publishing taught me how to read numbers, negotiate deals, and build relationships that last. I bring that same rigor and creativity to every offer, every negotiation, and every closing."
+    },
+    {
+      "title": "Backed by a strong team",
+      "text": "I'm part of eXp Realty of Greater Los Angeles, Inc., The Borges Real Estate Team, which means you get the energy of a dedicated agent alongside the depth of an experienced team behind every transaction."
+    }
+  ],
+  "writing": "I write about real estate the way I practice it: plainly, honestly, and with real respect for how much is at stake in a home transaction. Every article on this site is written from experience, not filler.",
+  "expertise": [
+    {
+      "title": "Buying a home",
+      "text": "The full process from pre-approval through close, including the new Buyer-Broker Representation Agreement requirements, offer strategy, and escrow navigation."
+    },
+    {
+      "title": "Selling with strategy",
+      "text": "How to position, price, and present a home to attract serious buyers. Informed by a background in financial consulting and sharp attention to deal strategy."
+    },
+    {
+      "title": "First-time buyers",
+      "text": "Clear, jargon-free guidance for buyers who are navigating the process for the first time. What to expect, what to ask, and what to watch out for."
+    },
+    {
+      "title": "Los Angeles market",
+      "text": "Los Angeles, the San Gabriel Valley, and the broader Southern California market: what's driving values, where the opportunities are, and how to read the data."
+    }
+  ]
+}
