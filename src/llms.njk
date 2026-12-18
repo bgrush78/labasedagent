@@ -1,0 +1,21 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# Brian Grushkin, Los Angeles real estate agent
+
+> {{ site.description | safe }} CA DRE #{{ site.dre }}. Phone {{ site.phone }}. Email {{ site.email }}.
+
+## Guides
+{% for p in collections.posts %}- [{{ p.data.title | safe }}]({{ site.url }}{{ p.url | replace('.html','') }}): {{ p.data.excerpt | safe }}
+{% endfor %}
+## Properties
+{% for p in collections.properties %}- [{{ p.data.address }}, {{ p.data.area }}]({{ site.url }}{{ p.url | replace('.html','') }}): {{ p.data.status }}{% set v = p.data | price %}{% if v %}, {{ v | money }}{% endif %}
+
+{% endfor %}## Pages
+- [Buying a home in Los Angeles]({{ site.url }}/buyers)
+- [Selling a home in Los Angeles]({{ site.url }}/sellers)
+- [FAQ]({{ site.url }}/faq)
+- [Home search]({{ site.url }}/search)
+- [About Brian]({{ site.url }}/about)
+- [Contact]({{ site.url }}/contact)

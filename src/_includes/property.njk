@@ -1,0 +1,34 @@
+{% extends "base.njk" %}
+{% set v = { status: status, price: price, soldPrice: soldPrice } | price %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"RealEstateListing","name":{{ (address + ", " + area) | json | safe }},"url":"{{ site.url }}{{ page.url | replace('.html','') }}"{% if cover %},"image":"{{ site.url }}{{ cover }}"{% endif %}{% if listDate %},"datePosted":"{{ listDate | iso }}"{% endif %},"about":{"@type":"Residence","address":{"@type":"PostalAddress","streetAddress":{{ address | json | safe }},"addressLocality":{{ area | json | safe }},"addressRegion":"CA"{% if zip %},"postalCode":"{{ zip }}"{% endif %}}{% if sqft %},"floorSize":{"@type":"QuantitativeValue","value":{{ sqft }},"unitCode":"FTK"}{% endif %}},"offers":{"@type":"Offer"{% if v %},"price":{{ v }},"priceCurrency":"USD"{% endif %},"availability":"https://schema.org/{{ 'SoldOut' if status == 'Sold' else 'InStock' }}","offeredBy":{"@id":"{{ site.url }}/#agent"}}}
+</script>
+{% endblock %}
+{% block main %}
+<article class="home">
+  {% if cover %}<div class="cover">{% pic cover, address + ", " + area, "(min-width:1240px) 1180px, 94vw", true %}</div>{% endif %}
+  <div class="facts">
+    <div>
+      <h1>{{ address }}{% if unit %} #{{ unit }}{% endif %}</h1>
+      <p class="place">{{ area }}{% if zip %}, CA {{ zip }}{% endif %}</p>
+    </div>
+    <div class="money"><span class="status {{ status | slugStatus }}">{{ status }}</span>{% if v %}<b>{{ v | money }}</b>{% endif %}
+      {% if status == "Sold" and soldDate %}<small>Closed {{ soldDate | day }}</small>{% endif %}
+      {% if represented %}<small>Represented the {{ represented | lower }}</small>{% endif %}</div>
+  </div>
+  {% if beds or baths or sqft or lot or year or kind %}
+  <dl>{% for f in [["Bedrooms",beds],["Bathrooms",baths],["Square feet",sqft | num],["Lot square feet",lot | num],["Built",year],["Type",kind]] %}{% if f[1] %}<div><dt>{{ f[0] }}</dt><dd>{{ f[1] }}</dd></div>{% endif %}{% endfor %}</dl>
+  {% endif %}
+  {% if content | trim %}<div class="prose">{{ content | safe }}</div>{% endif %}
+  {% if gallery and gallery.length %}<div class="gallery">{% for g in gallery %}{% pic g, address + ", photo " + loop.index, "(min-width:760px) 45vw, 94vw" %}{% endfor %}</div>{% endif %}
+  <div class="acts">
+    {% if status == "Sold" %}<a class="btn" href="/contact">Sell a home like this</a>
+    {% else %}<a class="btn" href="/contact?about={{ address | urlencode }}">Ask about this home</a>{% endif %}
+    {% if tour %}<a class="btn line" href="{{ tour }}">Take the virtual tour</a>{% endif %}
+    {% if listing %}<a class="btn line" href="{{ listing }}">See the full listing</a>{% endif %}
+    <a class="btn line" href="/properties">All properties</a>
+  </div>
+  {% if credit %}<p class="credit">{{ credit }}</p>{% endif %}
+</article>
+{% endblock %}

@@ -1,0 +1,32 @@
+{
+  "list": [
+    {
+      "name": "Highland Park",
+      "kind": "neighborhood"
+    },
+    {
+      "name": "Pasadena",
+      "kind": "city"
+    },
+    {
+      "name": "San Gabriel",
+      "kind": "city"
+    },
+    {
+      "name": "Culver City",
+      "kind": "city"
+    },
+    {
+      "name": "Long Beach",
+      "kind": "city"
+    },
+    {
+      "name": "Palm Springs",
+      "kind": "city"
+    },
+    {
+      "name": "Joshua Tree",
+      "kind": "city"
+    }
+  ]
+}

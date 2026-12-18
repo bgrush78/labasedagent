@@ -1,0 +1,10 @@
+---
+permalink: /sitemap.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+{% for u in ["/","/properties","/search","/buyers","/sellers","/blog","/faq","/about","/contact"] %}<url><loc>{{ site.url }}{{ u }}</loc></url>
+{% endfor %}{% for p in collections.posts %}<url><loc>{{ site.url }}{{ p.url | replace('.html','') }}</loc><lastmod>{{ (p.data.updated or p.date) | iso }}</lastmod></url>
+{% endfor %}{% for p in collections.properties %}<url><loc>{{ site.url }}{{ p.url | replace('.html','') }}</loc></url>
+{% endfor %}</urlset>

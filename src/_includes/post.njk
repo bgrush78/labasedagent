@@ -1,0 +1,29 @@
+{% extends "base.njk" %}
+{% block schema %}
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":{{ title | json | safe }},"description":{{ excerpt | json | safe }},"datePublished":"{{ page.date | iso }}","dateModified":"{{ (updated or page.date) | iso }}","articleSection":"{{ category }}","inLanguage":"en-US","mainEntityOfPage":"{{ site.url }}{{ page.url | replace('.html','') }}","image":"{{ site.url }}{{ image or '/assets/share.png' }}","author":{"@id":"{{ site.url }}/about#person"},"publisher":{"@id":"{{ site.url }}/#agent"}}
+</script>
+{% if faq and faq.length %}<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in faq %}{"@type":"Question","name":{{ f.q | json | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>{% endif %}
+{% endblock %}
+{% block main %}
+{% set body = content | polish %}{% set heads = body | toc %}
+<article class="post">
+  <header><h1>{{ title }}</h1>
+    <p class="by">By <a href="/about">Brian Grushkin</a>, CA DRE #{{ site.dre }}<br><time datetime="{{ page.date | iso }}">{{ page.date | day }}</time>{% if updated %}, updated {{ updated | day }}{% endif %}, {{ body | readTime }} minute read</p>
+    <p class="lead">{{ excerpt }}</p></header>
+  {% if image %}<div class="cover">{% pic image, title, "(min-width:1240px) 1180px, 94vw", true %}</div>{% endif %}
+  <div class="cols">
+    {% if heads.length > 2 %}<nav class="toc" aria-label="In this guide"><details open><summary>In this guide</summary><ol>{% for h in heads %}<li><a href="#{{ h.id }}">{{ h.text | safe }}</a></li>{% endfor %}</ol></details></nav>{% endif %}
+    <div class="prose">
+      {% if takeaways and takeaways.length %}<div class="take"><h2>The short version</h2><ul>{% for t in takeaways %}<li>{{ t }}</li>{% endfor %}</ul></div>{% endif %}
+      {{ body | safe }}
+      {% if faq and faq.length %}<h2>Common questions</h2>{% for f in faq %}<h3>{{ f.q }}</h3><p>{{ f.a }}</p>{% endfor %}{% endif %}
+    </div>
+  </div>
+  <aside class="writer">{% pic site.portrait, "Brian Grushkin", "120px" %}<div><p><b>Brian Grushkin</b> is a Los Angeles real estate agent with {{ site.brokerage }}</p><p><a class="btn" href="/contact">Ask Brian a question</a></p></div></aside>
+</article>
+<section class="wide"><h2>Keep reading</h2>
+  <ul class="posts">{% set n = 0 %}{% for p in collections.posts %}{% if p.url != page.url and n < 3 and (p.data.category == category or n < 2) %}{% set n = n + 1 %}<li><a href="{{ p.url | replace('.html','') }}"><h3>{{ p.data.title }}</h3><p>{{ p.data.excerpt }}</p></a></li>{% endif %}{% endfor %}</ul></section>
+{% endblock %}

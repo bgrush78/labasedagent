@@ -1,0 +1,14 @@
+---
+permalink: /robots.txt
+eleventyExcludeFromCollections: true
+---
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+# AI search and answer engines are welcome here.
+{% for b in ["GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-SearchBot","Claude-User","PerplexityBot","Google-Extended","Applebot-Extended","Bingbot"] %}User-agent: {{ b }}
+{% endfor %}Allow: /
+Disallow: /admin/
+
+Sitemap: {{ site.url }}/sitemap.xml

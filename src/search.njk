@@ -1,0 +1,18 @@
+---
+permalink: /search.html
+layout: base.njk
+section: search
+title: Home Search
+metaTitle: Search Homes For Sale in Los Angeles | Brian Grushkin
+description: Search live homes for sale in Highland Park, Pasadena, Culver City, Long Beach, Palm Springs, Joshua Tree and across Los Angeles.
+---
+{% from "bits.njk" import searchform %}
+<section class="areas first">
+  <h1>{{ searchpage.headline }}</h1>
+  <p class="lead">{{ searchpage.intro }}</p>
+  {{ searchform(site, areas) }}
+</section>
+<section class="hello">
+  <p class="lead">Thinking about selling instead? See what your place might be worth today.</p>
+  <div class="acts"><a class="btn" href="{{ site.valuationUrl }}">Request a free home valuation report</a></div>
+</section>

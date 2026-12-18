@@ -1,0 +1,20 @@
+---
+permalink: /properties.html
+layout: base.njk
+section: properties
+title: Properties
+metaTitle: Homes For Sale & Recent Sales | Brian Grushkin, Los Angeles
+description: Current listings, pending homes and past sales from Los Angeles real estate agent Brian Grushkin of eXp Realty, with prices.
+---
+<section class="wide first">
+  <h1>Properties</h1>
+  <div class="filter" role="group" aria-label="Show">
+    <button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="active" aria-pressed="false">For sale</button><button type="button" data-f="pending" aria-pressed="false">Pending</button><button type="button" data-f="sold" aria-pressed="false">Sold</button>
+  </div>
+  {% set list = collections.properties | withPhoto %}{% set eagerCards = true %}{% include "cards.njk" %}
+  {% set rest = collections.properties | withoutPhoto %}{% if rest.length %}
+  <div class="ledger"><h2>More homes</h2><ul>{% for p in rest %}
+    <li data-status="{{ p.data.status | slugStatus }}"><a href="{{ p.url | replace('.html','') }}"><span>{{ p.data.address }}{% if p.data.unit %} #{{ p.data.unit }}{% endif %}</span><span>{{ p.data.area }}</span><span>{{ p.data.status }}</span><b>{{ p.data | price | money }}</b></a></li>{% endfor %}
+  </ul></div>{% endif %}
+  <p class="none" hidden>Nothing here at the moment. <a href="/search">Search every home on the market</a> instead.</p>
+</section>
