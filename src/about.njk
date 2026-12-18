@@ -1,0 +1,12 @@
+---
+permalink: /about.html
+layout: base.njk
+section: about
+title: About
+metaTitle: About Brian Grushkin | Los Angeles Real Estate Agent
+description: Brian Grushkin is an LA real estate agent based in Highland Park, a UCLA graduate with a background in financial consulting and music publishing, licensed since 2022.
+---
+<section class="split first">
+  <div class="face">{% pic site.portrait, "Brian Grushkin, Los Angeles real estate agent", "(min-width:760px) 40vw, 92vw", true %}</div>
+  <div><h1>{{ about.headline }}</h1>{{ about.bio | paras | safe }}<div class="acts"><a class="btn" href="/contact">Let's connect</a>{% if site.reviewsUrl %}<a class="btn line" href="{{ site.reviewsUrl }}" target="_blank" rel="noopener">What my past clients say</a>{% endif %}</div></div>
+</section>

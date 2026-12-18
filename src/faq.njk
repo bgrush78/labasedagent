@@ -1,0 +1,16 @@
+---
+permalink: /faq.html
+layout: base.njk
+section: faq
+title: FAQ
+metaTitle: Buying & Selling in Los Angeles, Questions Answered | Brian Grushkin
+description: Straight answers about buyer agreements, agent compensation and buying or selling a home in Los Angeles, from agent Brian Grushkin.
+---
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{% for f in faq.items %}{"@type":"Question","name":{{ f.q | json | safe }},"acceptedAnswer":{"@type":"Answer","text":{{ f.a | json | safe }}}}{% if not loop.last %},{% endif %}{% endfor %}]}
+</script>
+<section class="wide first">
+  <h1>{{ faq.headline }}</h1><p class="lead">{{ faq.intro }}</p>
+  <div class="faqs">{% for f in faq.items %}<details{% if loop.first %} open{% endif %}><summary>{{ f.q }}</summary><p>{{ f.a }}</p></details>{% endfor %}</div>
+  <p class="more"><a class="btn" href="/contact">Ask me something else</a></p>
+</section>

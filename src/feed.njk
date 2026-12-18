@@ -1,0 +1,8 @@
+---
+permalink: /feed.xml
+eleventyExcludeFromCollections: true
+---
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel><title>Brian Grushkin, Blog</title><link>{{ site.url }}/blog</link><description>{{ site.description }}</description>
+{% for p in collections.posts %}<item><title>{{ p.data.title }}</title><link>{{ site.url }}{{ p.url | replace('.html','') }}</link><guid>{{ site.url }}{{ p.url | replace('.html','') }}</guid><pubDate>{{ p.date.toUTCString() }}</pubDate><description>{{ p.data.excerpt }}</description></item>
+{% endfor %}</channel></rss>

@@ -1,0 +1,22 @@
+---
+permalink: /contact.html
+layout: base.njk
+section: contact
+title: Contact
+metaTitle: Contact Brian Grushkin | Los Angeles Real Estate Agent
+description: Call, text or email Los Angeles real estate agent Brian Grushkin. Replies within 24 hours, usually the same day.
+---
+<section class="talk first">
+  <div><h1>{{ contact.headline }}</h1><p class="lead">{{ contact.intro }}</p>
+    <p class="direct"><a href="tel:{{ site.phone | tel }}">{{ site.phone }}</a><br><a href="mailto:{{ site.email }}">{{ site.email }}</a><br><a href="https://www.instagram.com/{{ site.instagram }}">@{{ site.instagram }}</a></p></div>
+  <form class="write" data-phone="{{ site.phone }}" action="{{ site.formAction }}" method="post">
+    <p><label for="n">Name</label><input id="n" name="name" autocomplete="name" required></p>
+    <p><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email" required></p>
+    <p><label for="p">Phone</label><input id="p" name="phone" type="tel" autocomplete="tel"></p>
+    <p><label for="i">I am looking to</label><select id="i" name="intent"><option value="">Choose one</option><option>Buy a home</option><option>Sell my home</option><option>Buy and sell</option><option>Invest</option><option>Just exploring for now</option></select></p>
+    <p><label for="m">Anything else I should know?</label><textarea id="m" name="message" rows="5"></textarea></p>
+    <p class="trap" aria-hidden="true"><label>Leave this blank <input name="_gotcha" tabindex="-1" autocomplete="off"></label></p>
+    <p><button class="btn">Send message</button></p>
+    <p class="said" role="status"></p>
+  </form>
+</section>

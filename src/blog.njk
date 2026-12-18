@@ -1,0 +1,16 @@
+---
+permalink: /blog.html
+layout: base.njk
+section: blog
+title: Blog
+metaTitle: Blog | Los Angeles Real Estate Guides by Brian Grushkin
+description: Practical guides, honest takes and market insight for buyers, sellers and investors in Los Angeles, written by agent Brian Grushkin.
+---
+<section class="wide first">
+  <h1>{{ hub.headline }}</h1>
+  <p class="lead">{{ hub.intro }}</p>
+  <div class="filter" role="group" aria-label="Show">
+    <button type="button" data-f="all" aria-pressed="true">All</button>{% set seen = [] %}{% for p in collections.posts %}{% if p.data.category not in seen %}{% set _ = seen.push(p.data.category) %}<button type="button" data-f="{{ p.data.category | slugStatus }}" aria-pressed="false">{{ p.data.category }}</button>{% endif %}{% endfor %}
+  </div>
+  {% set list = collections.posts %}{% include "postlist.njk" %}
+</section>
