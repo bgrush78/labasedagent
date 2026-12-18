@@ -1,0 +1,8 @@
+{% from "bits.njk" import status %}
+<ul class="homes">{% for p in list %}
+  <li data-status="{{ p.data.status | slugStatus }}"><a href="{{ p.url | replace('.html','') }}">
+    <span class="shot">{% pic p.data.cover, p.data.address + ", " + p.data.area, "(min-width:760px) 45vw, 92vw", loop.index < 3 and eagerCards %}</span>
+    <span class="cap">{{ p.data.address }}{% if p.data.unit %} #{{ p.data.unit }}{% endif %} <i></i> {{ p.data.area }}</span>
+    <span class="deal">{{ status(p.data) }}{% set v = p.data | price %}{% if v %}<b>{{ v | money }}</b>{% endif %}</span>
+  </a></li>{% endfor %}
+</ul>

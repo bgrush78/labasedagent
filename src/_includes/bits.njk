@@ -1,0 +1,8 @@
+{% macro status(p) %}<span class="status {{ p.status | slugStatus }}">{{ p.status }}</span>{% endmacro %}
+{% macro searchform(site, areas) %}
+<form class="find" data-base="{{ site.searchBase }}" action="{{ site.searchBase }}/" method="get">
+  <label for="where">City, neighborhood or ZIP code</label>
+  <div><input id="where" name="where" list="places" autocomplete="off" placeholder="ex. Highland Park or 90042"><button>Search homes</button></div>
+  <datalist id="places">{% for a in areas.list %}<option value="{{ a.name }}" data-kind="{{ a.kind }}">{% endfor %}{% for n in ["Eagle Rock","Silver Lake","Echo Park","Los Feliz","Mount Washington","Glassell Park","Cypress Park","Atwater Village","El Sereno","Boyle Heights","Lincoln Heights","Hollywood","Koreatown","West Adams","Mid City","Venice","Van Nuys","Sherman Oaks","North Hollywood","Winnetka"] %}<option value="{{ n }}" data-kind="neighborhood">{% endfor %}{% for n in ["Los Angeles","South Pasadena","Alhambra","Altadena","Glendale","Burbank","Monterey Park","Rosemead","Arcadia","Monrovia","Signal Hill","Yucca Valley","Twentynine Palms","Cathedral City"] %}<option value="{{ n }}" data-kind="city">{% endfor %}</datalist>
+</form>
+{% endmacro %}

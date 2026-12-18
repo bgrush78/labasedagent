@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+{%- set fullTitle = title or address + ", " + area %}
+{%- set desc = description or excerpt or site.description %}
+{%- if address %}{% set v = { status: status, price: price, soldPrice: soldPrice } | price %}{% set desc %}{{ address }} in {{ area }}, California{% if status == "Sold" %}, sold{% if v %} for {{ v | money }}{% endif %}{% elif status == "Active" %}, for sale{% if v %} at {{ v | money }}{% endif %}{% else %}, {{ status | lower }}{% if v %}, {{ v | money }}{% endif %}{% endif %}. See photos and details from Los Angeles agent Brian Grushkin, eXp Realty.{% endset %}{% endif %}
+{%- set canon = site.url + (page.url | replace(".html", "")) %}
+<title>{{ metaTitle or (fullTitle + " | Brian Grushkin") }}</title>
+<meta name="description" content="{{ desc }}">
+{% if section == "none" %}<meta name="robots" content="noindex">{% endif %}<link rel="canonical" href="{{ canon }}">
+<meta property="og:site_name" content="Brian Grushkin, eXp Realty">
+<meta property="og:title" content="{{ metaTitle or fullTitle }}">
+<meta property="og:description" content="{{ desc }}">
+<meta property="og:type" content="{{ 'article' if section == 'blog' and excerpt else 'website' }}">
+<meta property="og:url" content="{{ canon }}">
+<meta property="og:image" content="{{ site.url }}{{ cover or image or '/assets/share.png' }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="google-site-verification" content="{{ site.googleVerification }}">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="Blog" href="/feed.xml">
+<link rel="preload" href="/assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<style>:root{--accent:{{ site.accent }}}</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"RealEstateAgent","@id":"{{ site.url }}/#agent","name":"Brian Grushkin","alternateName":"LA Based Agent","url":"{{ site.url }}/","description":{{ site.description | json | safe }},"telephone":"{{ site.phone }}","email":"{{ site.email }}","image":"{{ site.url }}{{ site.portrait }}","address":{"@type":"PostalAddress","addressLocality":"Los Angeles","addressRegion":"CA","addressCountry":"US"},"areaServed":[{% for a in areas.list %}{"@type":"Place","name":"{{ a.name }}, California"}{% if not loop.last %},{% endif %}{% endfor %}],"parentOrganization":{"@type":"Organization","name":"{{ site.brokerage }}"},"hasCredential":{"@type":"EducationalOccupationalCredential","credentialCategory":"license","name":"California Real Estate Salesperson License","identifier":"CA DRE #{{ site.dre }}"},"sameAs":["https://www.instagram.com/{{ site.instagram }}","{{ site.teamProfile }}"]},
+{"@type":"Person","@id":"{{ site.url }}/about#person","name":"Brian Grushkin","jobTitle":"Real Estate Agent","url":"{{ site.url }}/about","image":"{{ site.url }}{{ site.portrait }}","worksFor":{"@type":"Organization","name":"{{ site.brokerage }}"},"alumniOf":{"@type":"CollegeOrUniversity","name":"UCLA"},"sameAs":["https://www.instagram.com/{{ site.instagram }}","{{ site.teamProfile }}"]},
+{"@type":"WebSite","@id":"{{ site.url }}/#website","url":"{{ site.url }}/","name":"Brian Grushkin, LA Based Agent","publisher":{"@id":"{{ site.url }}/#agent"}}
+{%- if page.url != "/" %},
+{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"{{ site.url }}/"}{% if section == 'blog' and excerpt %},{"@type":"ListItem","position":2,"name":"Blog","item":"{{ site.url }}/blog"}{% elif address %},{"@type":"ListItem","position":2,"name":"Properties","item":"{{ site.url }}/properties"}{% endif %},{"@type":"ListItem","position":{{ 3 if excerpt or address else 2 }},"name":{{ fullTitle | json | safe }},"item":"{{ canon }}"}]}
+{%- endif %}
+]}
+</script>
+{% block schema %}{% endblock %}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <a class="plate" href="/" aria-label="LA based agent, home"><span>LA<br>based<br>agent</span><img src="/assets/lemon.png" alt="" width="480" height="480"></a>
+  <a class="lockup" href="/" aria-label="Brian Grushkin, {{ site.brokerage }}, home">{% include "wordmark.svg" %}<span class="brokerage">{{ site.brokerage | replace(" Greater", " <br>Greater") | safe }}</span></a>
+  <button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  <nav id="nav" aria-label="Main">
+    {%- for l in [["/properties","Properties"],["/search","Home search"],["/buyers","Buy"],["/sellers","Sell"],["/blog","Blog"],["/about","About"],["/contact","Contact"]] %}
+    <a href="{{ l[0] }}"{% if l[0] == "/" + section %} aria-current="page"{% endif %}>{{ l[1] }}</a>
+    {%- endfor %}
+  </nav>
+</header>
+<main id="main">{% block main %}{{ content | safe }}{% endblock %}</main>
+<footer>
+  <div class="foot">
+    <div class="reach">
+      <a class="big" href="tel:{{ site.phone | tel }}">{{ site.phone }}</a>
+      <a class="big" href="mailto:{{ site.email }}">{{ site.email }}</a>
+      <a class="big" href="https://www.instagram.com/{{ site.instagram }}">@{{ site.instagram }}</a>
+    </div>
+    <nav aria-label="Footer">
+      <a href="/properties">Properties</a><a href="/search">Home search</a><a href="/buyers">Buyers</a><a href="/sellers">Sellers</a><a href="/blog">Blog</a><a href="/faq">FAQ</a><a href="/about">About</a><a href="/contact">Contact</a>
+    </nav>
+  </div>
+  <p class="legal">Brian Grushkin, CA DRE #{{ site.dre }}. {{ site.brokerage }}, {{ site.team }}. Equal Housing Opportunity. Information on this site is deemed reliable but not guaranteed. © {{ "" | year }}</p>
+</footer>
+<script src="/assets/js/site.js" defer></script>
+<script>if(/(invite|recovery|confirmation|email_change)_token=/.test(location.hash))location.replace('/admin/'+location.hash);</script>
+</body>
+</html>

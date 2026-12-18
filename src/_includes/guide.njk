@@ -1,0 +1,18 @@
+<section class="wide first">
+  <h1>{{ d.headline }}</h1>
+  <div class="say">{{ d.intro | paras | safe }}</div>
+  {% if d.points and d.points.length %}<div class="pair">{% for p in d.points %}<div><h3>{{ p.title }}</h3><p>{{ p.text }}</p></div>{% endfor %}</div>{% endif %}
+</section>
+{% if d.extraTitle %}<section class="wide extra">
+  <h2>{{ d.extraTitle }}</h2>
+  <div class="say">{{ d.extraText | paras | safe }}</div>
+</section>{% endif %}
+{% if false %}<section class="wide">
+  <h2>{{ d.stepsTitle }}</h2>
+  <ol class="steps">{% for s in d.steps %}<li><h3>{{ s.title }}</h3><p>{{ s.text }}</p></li>{% endfor %}</ol>
+</section>{% endif %}
+<section class="hello">
+  {% if section == "buyers" %}
+  <div class="acts"><a class="btn" href="/contact">Request a free consultation</a><a class="btn line" href="/search">Start your home search</a></div>
+  {% else %}<div class="acts"><a class="btn" href="{{ site.valuationUrl }}">Request a free home valuation report</a><a class="btn line" href="/contact">Request a free listing consultation</a></div>{% endif %}
+</section>
