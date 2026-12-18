@@ -5,7 +5,7 @@
     menu.setAttribute('aria-expanded', open); nav.classList.toggle('open', open); menu.textContent = open ? 'Close' : 'Menu';
   });
 
-  // Home page photo wheel: turns by itself, holds while someone is pointing at it, swipes on phones
+  // Home page photo wheel: turns by itself, holds while a keyboard user is on it, swipes on phones
   var wheel = document.querySelector('.wheel'), frames = wheel ? [].slice.call(wheel.querySelectorAll('.frame')) : [];
   if (frames.length > 1) {
     var at = 0, busy = false, timer, held = false, x0 = 0, swiped = false;
@@ -25,8 +25,6 @@
       to.animate([{ transform: 'translateX(' + 100 * dir + '%)' }, { transform: 'none' }], o).onfinish = done;
     };
     var run = function () { clearInterval(timer); if (!calm) timer = setInterval(function () { if (!held && !document.hidden) go(1); }, Math.max(4, +wheel.dataset.seconds || 9) * 1000); };
-    wheel.addEventListener('mouseenter', function () { held = true; });
-    wheel.addEventListener('mouseleave', function () { held = false; });
     wheel.addEventListener('focusin', function (e) { if (e.target.matches(':focus-visible')) held = true; });
     wheel.addEventListener('focusout', function () { held = false; });
     wheel.addEventListener('keydown', function (e) {
