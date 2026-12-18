@@ -1,0 +1,182 @@
+backend:
+  name: git-gateway
+  branch: main
+  commit_messages:
+    create: "Add {{collection}}: {{slug}}"
+    update: "Update {{collection}}: {{slug}}"
+    delete: "Delete {{collection}}: {{slug}}"
+    uploadMedia: "Upload {{path}}"
+
+site_url: https://labasedagent.com
+display_url: https://labasedagent.com
+logo_url: /assets/admin-logo.svg
+media_folder: src/uploads
+public_folder: /uploads
+editor:
+  preview: false
+
+collections:
+  - name: properties
+    label: Properties
+    label_singular: Property
+    description: Your listings and past sales. Change the status and the site updates itself. For-sale homes always show first, then pending, then sold.
+    folder: src/properties
+    create: true
+    slug: "{{address}}-{{area}}"
+    identifier_field: address
+    summary: "{{address}}, {{area}} ({{status}})"
+    sortable_fields: [address, status, area]
+    view_filters:
+      - { label: For sale, field: status, pattern: Active }
+      - { label: Pending, field: status, pattern: Pending }
+      - { label: Sold, field: status, pattern: Sold }
+    fields:
+      - { label: Street address, name: address, widget: string, hint: "Example: 3305 Brayton Ave" }
+      - { label: Unit, name: unit, widget: string, required: false, hint: "Just the number, no # sign" }
+      - { label: City or neighborhood, name: area, widget: string, hint: "Example: Highland Park" }
+      - { label: ZIP, name: zip, widget: string, required: false }
+      - { label: Status, name: status, widget: select, options: [Active, Coming soon, Pending, Sold], default: Active }
+      - { label: List price, name: price, widget: number, value_type: int, required: false, hint: "Numbers only, no $ or commas. Shows until the home is marked Sold." }
+      - { label: Sale price, name: soldPrice, widget: number, value_type: int, required: false, hint: "Fill this in when it closes. Shows in place of the list price once the status is Sold." }
+      - { label: Closing date, name: soldDate, widget: datetime, date_format: "MMM D, YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true, required: false, default: "" }
+      - { label: Date listed, name: listDate, widget: datetime, date_format: "MMM D, YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true, required: false, default: "" }
+      - { label: You represented the, name: represented, widget: select, options: [Buyer, Seller, Buyer and seller], required: false, hint: "Optional. Shows on the property page." }
+      - { label: Main photo, name: cover, widget: image, required: false, hint: "You can leave this empty and add it later: the home shows in the list at the bottom of the Properties page until it has a photo. JPG or PNG, sideways (landscape), at least 1600 pixels wide. The site shrinks it for phones by itself." }
+      - { label: Show in the home page photo wheel, name: wheel, widget: boolean, default: true, required: false, hint: "The wheel shows up to 8 homes and uses the main photo. Turn this off and the home shows on the Properties page only. To pick which home shows first, use Position below." }
+      - { label: More photos, label_singular: photo, name: gallery, widget: list, required: false, collapsed: true, field: { label: Photo, name: photo, widget: image } }
+      - { label: Description, name: body, widget: markdown, required: false }
+      - { label: Bedrooms, name: beds, widget: number, value_type: int, required: false }
+      - { label: Bathrooms, name: baths, widget: number, value_type: float, step: 0.25, required: false }
+      - { label: Square feet, name: sqft, widget: number, value_type: int, required: false }
+      - { label: Lot size in square feet, name: lot, widget: number, value_type: int, required: false }
+      - { label: Year built, name: year, widget: number, value_type: int, required: false }
+      - { label: Property type, name: kind, widget: select, options: [House, Condo, Townhouse, Duplex, Triplex, Fourplex, Apartment building, Land, Commercial], required: false }
+      - { label: Full listing link, name: listing, widget: string, required: false, hint: "Starts with https://" }
+      - { label: Virtual tour link, name: tour, widget: string, required: false, hint: "Starts with https://" }
+      - { label: Photo or listing credit, name: credit, widget: string, required: false, hint: "Example: Listing courtesy of Jane Smith, ABC Realty" }
+      - { label: "Position (wheel and Properties page)", name: order, widget: number, value_type: int, required: false, hint: "1 shows first on the home page photo wheel and the Properties page. Homes for sale always come before sold ones." }
+      - { label: Hide from the site, name: hidden, widget: boolean, default: false, required: false }
+
+  - name: posts
+    label: Blog posts
+    label_singular: Post
+    description: Each post gets its own page, and is added to your sitemap and AI search file for you.
+    folder: src/posts
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}}"
+    sortable_fields: [date, title, category]
+    fields:
+      - { label: Title, name: title, widget: string, hint: "Write it the way someone would ask it: Can I fire my real estate agent in California?" }
+      - { label: Date, name: date, widget: datetime, default: "{{now}}", date_format: "MMM D, YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true }
+      - { label: Last updated, name: updated, widget: datetime, date_format: "MMM D, YYYY", time_format: false, format: "YYYY-MM-DD", picker_utc: true, required: false, default: "", hint: "Set this when you refresh numbers or laws. Search engines favor fresh pages." }
+      - { label: Category, name: category, widget: select, options: [Buyers, Sellers, Investors, Market, Neighborhood Guides] }
+      - { label: Short answer, name: excerpt, widget: text, hint: "Answer the title in 2 or 3 plain sentences. This is what Google shows and what ChatGPT and Claude are most likely to quote." }
+      - { label: Photo, name: image, widget: image, required: false }
+      - { label: The short version, label_singular: fact, name: takeaways, widget: list, required: false, collapsed: true, hint: "3 to 5 one-line facts for a box at the top.", field: { label: Fact, name: fact, widget: string } }
+      - { label: Post, name: body, widget: markdown, hint: "Use Heading 2 for each section. Three or more make a table of contents." }
+      - label: Common questions
+        label_singular: question
+        name: faq
+        widget: list
+        required: false
+        collapsed: true
+        summary: "{{fields.q}}"
+        hint: Shows at the end of the post and is labeled for search engines.
+        fields:
+          - { label: Question, name: q, widget: string }
+          - { label: Answer, name: a, widget: text }
+      - { label: Keep as draft, name: draft, widget: boolean, default: false, required: false }
+
+  - name: pages
+    label: Page text
+    description: The words on each page.
+    files:
+      - name: home
+        label: Home
+        file: src/_data/home.json
+        fields:
+          - { label: Photo wheel speed, name: seconds, widget: number, value_type: int, min: 4, max: 30, default: 9, hint: "Seconds each photo stays up. A bigger number is slower." }
+          - { label: Headline, name: headline, widget: string, hint: "Shows under the photo wheel" }
+          - { label: Line under the headline, name: tagline, widget: string, required: false }
+          - { label: Intro, name: intro, widget: text, hint: "Leave an empty line between paragraphs. Update your sales total here as deals close." }
+          - { label: Small print, name: footnote, widget: string, required: false, hint: "Says where the team numbers come from" }
+      - name: about
+        label: About
+        file: src/_data/about.json
+        fields:
+          - { label: Headline, name: headline, widget: string }
+          - { label: Bio, name: bio, widget: text, hint: "Leave an empty line between paragraphs" }
+          - { label: How I work, name: approach, widget: list, collapsed: true, summary: "{{fields.title}}", fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+          - { label: About the writing, name: writing, widget: text }
+          - { label: What I write about, name: expertise, widget: list, collapsed: true, summary: "{{fields.title}}", fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+      - name: buyers
+        label: Buyers
+        file: src/_data/buyers.json
+        fields: &guide
+          - { label: Headline, name: headline, widget: string }
+          - { label: Intro, name: intro, widget: text, hint: "Leave an empty line between paragraphs" }
+          - { label: Points, label_singular: point, name: points, widget: list, required: false, collapsed: true, summary: "{{fields.title}}", fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+          - { label: Steps title, name: stepsTitle, widget: string }
+          - { label: Steps, label_singular: step, name: steps, widget: list, collapsed: true, summary: "{{fields.title}}", fields: [{ label: Title, name: title, widget: string }, { label: Text, name: text, widget: text }] }
+      - name: sellers
+        label: Sellers
+        file: src/_data/sellers.json
+        fields:
+          - { label: Headline, name: headline, widget: string }
+          - { label: Intro, name: intro, widget: text, hint: "Leave an empty line between paragraphs" }
+          - { label: Question title, name: extraTitle, widget: string, required: false, hint: "A short section under the intro, like Can I get a cash offer for my home? Leave empty to hide it." }
+          - { label: Question answer, name: extraText, widget: text, required: false, hint: "Leave an empty line between paragraphs" }
+      - name: faq
+        label: FAQ
+        file: src/_data/faq.json
+        fields:
+          - { label: Headline, name: headline, widget: string }
+          - { label: Intro, name: intro, widget: text }
+          - { label: Questions, label_singular: question, name: items, widget: list, collapsed: true, summary: "{{fields.q}}", fields: [{ label: Question, name: q, widget: string }, { label: Answer, name: a, widget: text }] }
+      - name: hub
+        label: Blog
+        file: src/_data/hub.json
+        fields: &intro
+          - { label: Headline, name: headline, widget: string }
+          - { label: Intro, name: intro, widget: text }
+      - { name: searchpage, label: Home search, file: src/_data/searchpage.json, fields: *intro }
+      - { name: contact, label: Contact, file: src/_data/contact.json, fields: *intro }
+
+  - name: settings
+    label: Settings
+    files:
+      - name: areas
+        label: Places you cover
+        file: src/_data/areas.json
+        fields:
+          - label: Places
+            label_singular: Place
+            name: list
+            widget: list
+            collapsed: true
+            summary: "{{fields.name}}"
+            hint: These come up as suggestions when someone types in the home search box.
+            fields:
+              - { label: Name, name: name, widget: string }
+              - { label: Type, name: kind, widget: select, default: city, options: [{ label: Its own city, value: city }, { label: Neighborhood in the City of LA, value: neighborhood }] }
+      - name: site
+        label: Contact info and links
+        file: src/_data/site.json
+        fields:
+          - { label: Phone, name: phone, widget: string }
+          - { label: Email, name: email, widget: string }
+          - { label: Instagram name, name: instagram, widget: string, hint: "Without the @" }
+          - { label: Your photo, name: portrait, widget: image }
+          - { label: Accent color, name: accent, widget: color, hint: "Buttons and links. Pick something dark enough to read white text on." }
+          - { label: One-sentence description, name: description, widget: text, hint: "How Google and AI tools introduce you" }
+          - { label: DRE number, name: dre, widget: string }
+          - { label: Brokerage, name: brokerage, widget: string }
+          - { label: Team, name: team, widget: string }
+          - { label: Home search address, name: searchBase, widget: string }
+          - { label: Team profile page, name: teamProfile, widget: string }
+          - { label: Home value page, name: valuationUrl, widget: string }
+          - { label: Reviews page, name: reviewsUrl, widget: string, required: false, hint: "Where the 'What my past clients say' button on your About page goes" }
+          - { label: Website address, name: url, widget: hidden }
+          - { label: Form address, name: formAction, widget: hidden }
+          - { label: Google code, name: googleVerification, widget: hidden }
