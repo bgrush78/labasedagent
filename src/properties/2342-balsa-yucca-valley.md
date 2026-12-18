@@ -5,9 +5,10 @@ zip: "92284"
 status: Sold
 soldPrice: 585000
 represented: Buyer
+cover: /uploads/balsa.jpg
+wheel: true
 beds: 3
 baths: 2
 sqft: 2684
-wheel: true
-order: 9
+order: 4
 ---
